@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc Mừng 8/3</title>
+
+<style>
+
+:root{
+--pink:#ffeef2;
+--dark:#d81b60;
+--grad:linear-gradient(135deg,#ff80ab,#f06292);
+}
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:var(--pink);
+font-family:Segoe UI;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+max-width:400px;
+width:100%;
+}
+
+.instruction{
+color:var(--dark);
+font-size:20px;
+margin-bottom:25px;
+animation:breathe 2s infinite;
+}
+
+@keyframes breathe{
+0%,100%{opacity:.6;transform:scale(1)}
+50%{opacity:1;transform:scale(1.05)}
+}
+
+.card-wrapper{
+width:320px;
+height:450px;
+margin:auto;
+perspective:2000px;
+cursor:pointer;
+}
+
+.card{
+width:100%;
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+transition:1.2s;
+border-radius:15px;
+box-shadow:0 20px 40px rgba(0,0,0,.1);
+}
+
+.card.open{
+transform:rotateY(-180deg);
+}
+
+.card-front,.card-inside{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:15px;
+border:8px solid white;
+box-sizing:border-box;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+backface-visibility:hidden;
+}
+
+.card-front{
+background:var(--grad);
+color:white;
+}
+
+.card-front h2{
+font-size:36px;
+margin:10px;
+}
+
+.heart{
+font-size:70px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+}
+
+.card-inside{
+background:white;
+transform:rotateY(180deg);
+color:var(--dark);
+padding:30px;
+text-align:center;
+}
+
+.flower{
+font-size:65px;
+margin-bottom:20px;
+transform:translateY(50px);
+opacity:0;
+transition:.8s .6s;
+}
+
+.open .flower{
+transform:translateY(0);
+opacity:1;
+}
+
+.text{
+opacity:0;
+transition:1s 1s;
+}
+
+.open .text{
+opacity:1;
+}
+
+.text h3{
+margin-bottom:10px;
+font-size:26px;
+}
+
+.text p{
+font-size:18px;
+line-height:1.5;
+}
+
+.particle{
+position:absolute;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(360deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="instruction" id="hint">
+Bấm vào thiệp để mở nhé 🌸
+</div>
+
+<div class="card-wrapper" onclick="openCard()">
+
+<div class="card" id="card">
+
+<div class="card-front">
+<div class="heart">🎁</div>
+<h2>Happy 8/3</h2>
+<p>Mở ra điều bất ngờ...</p>
+</div>
+
+<div class="card-inside">
+
+<div class="flower">💐</div>
+
+<div class="text">
+<h3>Chúc mừng 8/3</h3>
+<p>
+Chúc bạn luôn <b>xinh đẹp</b><br>
+<b>vui vẻ</b> và<br>
+<b>hạnh phúc</b> mỗi ngày 💖
+</p>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- NHẠC -->
+<audio id="music">
+<source src="cam-on-nguoi-da-thuc-cung-toi.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let opened=false
+
+function openCard(){
+
+if(opened) return
+
+opened=true
+
+const card=document.getElementById("card")
+const hint=document.getElementById("hint")
+const music=document.getElementById("music")
+
+card.classList.add("open")
+hint.style.opacity=0
+
+// phát nhạc khi mở
+music.currentTime=0
+music.play()
+
+// tạo hoa bay
+for(let i=0;i<20;i++){
+setTimeout(createParticle,i*120)
+}
+
+setInterval(createParticle,500)
+
+}
+
+function createParticle(){
+
+const items=["🌸","💖","✨","🌹"]
+
+const p=document.createElement("div")
+
+p.className="particle"
+
+p.innerHTML=items[Math.floor(Math.random()*items.length)]
+
+p.style.left=Math.random()*100+"vw"
+p.style.top="-20px"
+
+p.style.fontSize=(Math.random()*20+15)+"px"
+
+const duration=Math.random()*3+3
+
+p.style.animationDuration=duration+"s"
+
+document.body.appendChild(p)
+
+setTimeout(()=>{
+p.remove()
+},duration*1000)
+
+}
+
+</script>
+
+</body>
+</html>
